@@ -384,6 +384,14 @@
   line-height: 1.7;
 }
 
+.it-services-ownership-note {
+  max-width: 40ch;
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: calc(0.85rem * var(--text-scale));
+  line-height: 1.5;
+}
+
 .it-services-hero__actions {
   margin-top: 1.5rem;
 }
