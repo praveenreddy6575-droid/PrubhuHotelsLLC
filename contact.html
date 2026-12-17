@@ -139,7 +139,7 @@
             </a>
           </figure>
         </aside>
-        <form class="contact-form" data-contact-form aria-describedby="contact-form-notice">
+        <form class="contact-form" data-contact-form data-gmail-recipient="replace-with-hotel-email@example.com" aria-describedby="contact-form-notice">
           <div class="contact-form__intro">
             <h2>Send a message</h2>
             <p>Share a few details and the hotel team can review your question.</p>
@@ -164,7 +164,7 @@
           </div>
           <div class="contact-form__actions">
             <button class="button button--primary" type="submit">Send message</button>
-          <p class="form-notice" id="contact-form-notice">The message form is not currently configured. Please call the hotel directly.</p>
+            <p class="form-notice" id="contact-form-notice">This opens Gmail with a pre-filled message. Replace the placeholder recipient before launch, or call the hotel directly.</p>
           </div>
           <p class="form-status" data-form-status aria-live="polite"></p>
         </form>

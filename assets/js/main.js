@@ -476,6 +476,21 @@
         return;
       }
 
+      const gmailRecipient = form.getAttribute('data-gmail-recipient');
+      if (gmailRecipient) {
+        const formData = new FormData(form);
+        const gmailUrl = new URL('https://mail.google.com/mail/');
+        gmailUrl.searchParams.set('view', 'cm');
+        gmailUrl.searchParams.set('fs', '1');
+        gmailUrl.searchParams.set('to', gmailRecipient);
+        gmailUrl.searchParams.set('su', 'Website inquiry from ' + formData.get('name'));
+        gmailUrl.searchParams.set('body', 'Name: ' + formData.get('name') + '\nEmail: ' + formData.get('email') + '\n\n' + formData.get('message'));
+        const gmailWindow = window.open(gmailUrl.toString(), '_blank', 'noopener,noreferrer');
+        if (!gmailWindow) window.location.href = gmailUrl.toString();
+        status.textContent = 'Gmail compose opened with your message details.';
+        return;
+      }
+
       const endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
         status.textContent = 'The contact form is not configured, so your message was not sent.';
