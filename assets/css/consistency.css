@@ -1,0 +1,153 @@
+/* Shared visual consistency layer. Page styles provide composition; these rules keep the system aligned. */
+
+body {
+  font-size: calc(var(--type-body) * var(--text-scale));
+  line-height: var(--leading-body);
+}
+
+.container,
+.page-intro,
+.contact-layout,
+.privacy-note,
+.privacy-meta,
+.services-hero__inner,
+.services-amenities__inner,
+.services-suites__inner,
+.services-arrival__inner,
+.it-services-hero__inner,
+.it-services-section__inner,
+.it-services-cta__inner,
+.it-services-overview,
+.home-hero__inner,
+.home-overview__inner,
+.home-property__inner,
+.home-location__inner {
+  max-width: var(--layout-max);
+}
+
+.container,
+.page-intro,
+.contact-layout,
+.privacy-note,
+.privacy-meta,
+.services-hero__inner,
+.services-amenities__inner,
+.services-suites__inner,
+.services-arrival__inner,
+.it-services-hero__inner,
+.it-services-section__inner,
+.it-services-cta__inner,
+.it-services-overview,
+.home-hero__inner,
+.home-overview__inner,
+.home-property__inner,
+.home-location__inner {
+  width: min(calc(100% - (var(--layout-gutter) * 2)), var(--layout-max));
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--leading-heading);
+}
+
+h1,
+.home-hero h1,
+.page-intro h1,
+.services-hero h1,
+.it-services-hero h1,
+.not-found-page h1 {
+  font-size: calc(var(--type-h1) * var(--text-scale));
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+h2,
+.home-overview__heading h2,
+.home-property__copy h2,
+.home-location__copy h2,
+.services-amenities__intro h2,
+.services-suites__intro h2,
+.services-arrival__copy h2,
+.contact-information h2,
+.contact-form__intro h2,
+.privacy-note h2,
+.it-services-section__heading h2,
+.it-services-cta h2 {
+  font-size: calc(var(--type-h2) * var(--text-scale));
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+h3,
+.services-amenities__list h3,
+.contact-map__card h3,
+.it-services-card h3,
+.home-location__map-card h3 {
+  font-size: calc(var(--type-h3) * var(--text-scale));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p,
+li,
+dd,
+address,
+input,
+textarea,
+select {
+  font-size: calc(var(--type-body) * var(--text-scale));
+}
+
+.eyebrow,
+.services-hero__copy .eyebrow,
+.it-services-hero__eyebrow,
+.it-services-section__eyebrow,
+.it-services-cta__eyebrow,
+.contact-information__label,
+.privacy-note__label {
+  font-size: calc(var(--type-label) * var(--text-scale));
+  line-height: 1.4;
+}
+
+.button {
+  min-height: var(--control-height);
+  padding: 0.72rem 1.2rem;
+  font-size: calc(0.9rem * var(--text-scale));
+  line-height: 1.35;
+}
+
+.nav-links > a:not(.button),
+.site-footer a {
+  min-height: var(--control-height);
+}
+
+.form-field input,
+.form-field textarea {
+  min-height: var(--control-height);
+}
+
+.home-overview,
+.home-property,
+.services-amenities,
+.services-suites,
+.services-arrival,
+.it-services-section {
+  padding-block: var(--section-space-tight);
+}
+
+.home-location__inner,
+.services-arrival__inner,
+.it-services-cta__inner {
+  padding-block: var(--section-space-tight);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --layout-gutter: 1rem;
+  }
+
+  .button {
+    padding-inline: 1rem;
+  }
+}
