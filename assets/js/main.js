@@ -479,15 +479,9 @@
       const gmailRecipient = form.getAttribute('data-gmail-recipient');
       if (gmailRecipient) {
         const formData = new FormData(form);
-        const gmailUrl = new URL('https://mail.google.com/mail/');
-        gmailUrl.searchParams.set('view', 'cm');
-        gmailUrl.searchParams.set('fs', '1');
-        gmailUrl.searchParams.set('to', gmailRecipient);
-        gmailUrl.searchParams.set('su', 'Website inquiry from ' + formData.get('name'));
-        gmailUrl.searchParams.set('body', 'Name: ' + formData.get('name') + '\nEmail: ' + formData.get('email') + '\n\n' + formData.get('message'));
-        const gmailWindow = window.open(gmailUrl.toString(), '_blank', 'noopener,noreferrer');
-        if (!gmailWindow) window.location.href = gmailUrl.toString();
-        status.textContent = 'Gmail compose opened with your message details.';
+        const subject = 'Website inquiry from ' + formData.get('name');
+        const body = 'Name: ' + formData.get('name') + '\nEmail: ' + formData.get('email') + '\nCompany: ' + (formData.get('company') || 'Not provided') + '\nPrimary need: ' + formData.get('service') + '\nTiming: ' + formData.get('timing') + '\n\n' + formData.get('message');
+        window.location.href = 'mailto:' + encodeURIComponent(gmailRecipient) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         return;
       }
 
