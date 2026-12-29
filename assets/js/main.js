@@ -493,8 +493,8 @@
 
       form.setAttribute('aria-busy', 'true');
       submitButton.disabled = true;
-      submitButton.textContent = 'Sending…';
-      status.textContent = 'Sending your message…';
+      submitButton.textContent = 'Sending...';
+      status.textContent = 'Sending your message...';
 
       try {
         const response = await fetch(endpoint, {
