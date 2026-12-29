@@ -479,8 +479,8 @@
       const gmailRecipient = form.getAttribute('data-gmail-recipient');
       if (gmailRecipient) {
         const formData = new FormData(form);
-        const subject = 'Website inquiry from ' + formData.get('name');
-        const body = 'Name: ' + formData.get('name') + '\nEmail: ' + formData.get('email') + '\nCompany: ' + (formData.get('company') || 'Not provided') + '\nPrimary need: ' + formData.get('service') + '\nTiming: ' + formData.get('timing') + '\n\n' + formData.get('message');
+        const subject = 'Website inquiry - ' + formData.get('name');
+        const body = 'Hello Prabhu Hotels LLC team,\n\nI would like to get in touch regarding the following:\n\nName: ' + formData.get('name') + '\nEmail: ' + formData.get('email') + '\nCompany: ' + (formData.get('company') || 'Not provided') + '\nService requested: ' + formData.get('service') + '\nPreferred timing: ' + formData.get('timing') + '\n\nMessage:\n' + formData.get('message') + '\n\nThank you,\n' + formData.get('name');
         window.location.href = 'mailto:' + encodeURIComponent(gmailRecipient) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         return;
       }
